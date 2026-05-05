@@ -39,6 +39,8 @@ class Genome:
                 else:
                     Stringi += str(self.species_config.plant["chromosomes"][chrome]["genes"][i]["name"]) + " : " + c["maternal"][i] + c["paternal"][i] + "\n"
         return Stringi[:-1]
+    def get_json(self) -> dict:
+        pass
 
 
 class Phenotype:
@@ -70,7 +72,7 @@ class Plant:
     potassium : int = 0 #калий
     water_level : int = 0 #уровень воды
     health : int = 100 # % здоровья
-    stress_factor : dict # {"temperature_low": 1} 
+    stress_factor : dict = dict # {"temperature_low": 1} 
 
     def __init__(self):
         pass
@@ -96,6 +98,24 @@ class Plant:
         self.known_alleles.update({gene_names : "1"})
     def clone(self) -> Plant:
         return self
+    def get_json(self) -> dict:
+        return {
+            "id" : self.id,
+            "name": self.name,
+            "genome" : self.genome.get_alleles(self.known_alleles),
+            "species" : self.species,
+            "growth_stade" : self.growth_stade,
+            "sex" : self.sex,
+            "days_alive" : self.days_alive,
+            "days_stage" : self.days_stage,
+            "known_alleles" : self.known_alleles,
+            "nitrogen" : self.nitrogen,
+            "phosphorus" : self.phosphorus,
+            "potassium" : self.potassium,
+            "water_level" : self.water_level,
+            "health" : self.health,
+            "stress_factor" : self.stress_factor,
+        }
 
 
     @staticmethod
@@ -127,4 +147,4 @@ class Potato(Plant):
         self.potassium : int = 0 #калий
         self.water_level : int = 0 #уровень воды
         self.health : int = 100 # % здоровья
-        self.stress_factor : dict # {"temperature_low": 1} 
+        self.stress_factor : dict = dict()# {"temperature_low": 1} 
